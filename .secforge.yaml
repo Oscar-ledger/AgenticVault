@@ -1,0 +1,30 @@
+# SecForge deployment rules for AgenticVault
+# Build root: repo root (no frontend/ or backend/)
+
+build:
+  install: npm ci
+  build: npm run build
+  # Next.js standalone: copy public and .next/static into .next/standalone/
+  output: .next/standalone
+
+runtime:
+  node: "22"
+
+start:
+  command: node .next/standalone/server.js
+  port: 8080
+
+env:
+  required:
+    HOSTNAME: "0.0.0.0"  # App must listen on all interfaces for health checks on 8080
+  secrets:
+    - OPENAI_API_KEY
+  optional:
+    - AZURE_OPENAI_ENDPOINT
+    - OPENAI_MODEL
+    - GEMINI_API_KEY
+    - JIRA_*
+
+health:
+  path: /health
+  port: 8080

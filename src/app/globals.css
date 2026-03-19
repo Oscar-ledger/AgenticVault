@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 14%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 22%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Solana wallet adapter modal */
+.wallet-adapter-button {
+  font-family: inherit;
+}
+.wallet-adapter-modal-wrapper {
+  background: hsl(222 47% 11% / 0.9);
+}
+.wallet-adapter-modal {
+  background: hsl(222 47% 14%);
+  border: 1px solid hsl(217 33% 22%);
+}
+.wallet-adapter-modal-title {
+  color: hsl(210 40% 98%);
+}
+.wallet-adapter-modal-list li button {
+  color: hsl(210 40% 98%);
+}
+.wallet-adapter-modal-list li button:hover {
+  background: hsl(217 33% 22%);
+}
